@@ -1,0 +1,19 @@
+CC ?= cc
+CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Wpedantic
+CPPFLAGS += -Iinclude
+LDLIBS += -lm
+CORE = src/trapezoidal.c src/simpson.c src/monte_carlo.c src/adaptive.c
+.PHONY: test run plot
+build/test_adaptive: tests/test_adaptive.c src/adaptive.c include/adaptive.h include/integration.h
+	mkdir -p build
+	$(CC) $(CPPFLAGS) $(CFLAGS) tests/test_adaptive.c src/adaptive.c $(LDLIBS) -o $@
+build/benchmark_extended: src/benchmark_extended.c $(CORE) include/adaptive.h include/integration.h
+	mkdir -p build
+	$(CC) $(CPPFLAGS) $(CFLAGS) src/benchmark_extended.c $(CORE) $(LDLIBS) -o $@
+test: build/test_adaptive
+	./build/test_adaptive
+run: build/benchmark_extended
+	mkdir -p results/extended
+	./build/benchmark_extended
+plot:
+	python scripts/plot_extended.py

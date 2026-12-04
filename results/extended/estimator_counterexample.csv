@@ -1,0 +1,2 @@
+function,exact,estimate,error_indicator,abs_error,evaluations,status
+narrow_triangle,0.02,0,0,0.02,5,ok

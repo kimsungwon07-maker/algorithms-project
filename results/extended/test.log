@@ -1,0 +1,2 @@
+./build/test_adaptive
+PASS: 34 checks (including expected estimator blind spot)
